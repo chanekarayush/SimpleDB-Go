@@ -10,3 +10,26 @@
 
 All B+tree nodes are the same size for later use of the free list. 
 The main use of this is to decide a node size and split the nodes when required based on the size.
+
+
+### Components of the Node Format 
+
+1. A fixed-size header, which contains:
+   -  The type of node (leaf or internal).
+   -  The number of keys.
+2. A list of pointers to child nodes for internal nodes.
+3. A list of KV pairs.
+4. A list of offsets to KVs, which can be used to binary search KVs.
+
+```plaintext
+| type | nkeys | pointers | offsets | key-values | unused |
+| 2B | 2B | nkeys * 8B | nkeys * 2B | ... | |
+
+format of kv pair:
+| klen | vlen | key | val |
+| 2B | 2B | ... | ... |
+
+```
+
+
+
